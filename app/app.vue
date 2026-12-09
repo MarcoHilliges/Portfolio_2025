@@ -1,7 +1,5 @@
 <template>
-  <div class="relative min-h-screen flex flex-col">
+  <NuxtLayout>
     <NuxtPage />
-
-    <AppFooter />
-  </div>
+  </NuxtLayout>
 </template>

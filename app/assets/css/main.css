@@ -1,0 +1,73 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 0;
+    background: theme("colors.bg");
+  }
+  @media (min-width: 768px) {
+    html {
+      scroll-padding-top: 88px;
+    }
+  }
+  body {
+    @apply bg-bg font-sans text-base leading-relaxed text-ink antialiased;
+  }
+  ::selection {
+    @apply bg-acc text-bg;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-acc;
+  }
+}
+
+@layer components {
+  .page-wrap {
+    @apply mx-auto w-full max-w-page px-5 sm:px-10;
+  }
+  .section {
+    @apply border-t border-dashed border-line py-14 sm:py-16;
+  }
+  .cmd {
+    @apply mb-7 font-mono text-sm text-dim;
+  }
+  .card {
+    @apply rounded-xl border border-line bg-panel p-6;
+  }
+  .btn {
+    @apply inline-flex h-12 items-center rounded-lg px-5 font-mono text-[15px] transition-colors;
+  }
+  .btn-primary {
+    @apply btn bg-acc font-bold text-bg hover:bg-[#6EE7A0];
+  }
+  .btn-ghost {
+    @apply btn border border-line hover:border-dim;
+  }
+  .link {
+    @apply underline decoration-line underline-offset-4 transition-colors hover:text-acc hover:decoration-acc;
+  }
+}
+
+.cursor {
+  animation: blink 1s steps(1) infinite;
+}
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

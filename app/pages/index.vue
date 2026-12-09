@@ -1,18 +1,22 @@
-<script lang="ts" setup>
+<script setup lang="ts">
 const { t } = useI18n();
 
-useHead({
-  title: t("portfolio.portfolio"),
+useSeoMeta({
+  title: () => t("portfolio.metaTitle"),
+  description: () => t("portfolio.metaDescription"),
+  ogTitle: () => t("portfolio.metaTitle"),
+  ogDescription: () => t("portfolio.metaDescription"),
+  ogType: "website",
 });
 </script>
 
 <template>
-  <div class="flex flex-col gap-48 pb-48">
-    <TopNav show-nav/>
-    <SectionsStart />
-    <SectionsSkills />
+  <div>
+    <SectionsHero />
+    <SectionsExperience />
+    <SectionsCaseStudy />
     <SectionsProjects />
-    <SectionsAboutMe />
+    <SectionsStack />
     <SectionsContact />
   </div>
 </template>

@@ -1,0 +1,219 @@
+<script setup lang="ts">
+import {
+  BoxGeometry,
+  Color,
+  CylinderGeometry,
+  EdgesGeometry,
+  GridHelper,
+  Group,
+  LineBasicMaterial,
+  LineSegments,
+  Mesh,
+  MeshBasicMaterial,
+  PerspectiveCamera,
+  Scene,
+  Vector3,
+  WebGLRenderer,
+  type BufferGeometry,
+} from "three";
+
+type PartKey = "lid" | "base" | "pcb" | "mod" | "parts";
+type StepKey = "parts" | "case" | "mod" | "pcb";
+
+const props = defineProps<{
+  progress: number;
+  active: StepKey | null;
+  labels: Record<PartKey, string>;
+  label: string;
+}>();
+
+const host = ref<HTMLElement | null>(null);
+const canvas = ref<HTMLCanvasElement | null>(null);
+const labelEls = ref<Record<string, HTMLElement>>({});
+const failed = ref(false);
+
+/** Welche Bauteilgruppen in welchem Schritt leuchten. */
+const highlight: Record<StepKey, PartKey[]> = {
+  parts: ["parts"],
+  case: ["lid", "base"],
+  mod: ["mod"],
+  pcb: ["pcb"],
+};
+
+const labelKeys: PartKey[] = ["lid", "mod", "pcb", "parts", "base"];
+const labelOffset: Record<PartKey, Vector3> = {
+  lid: new Vector3(0, 0.5, 2.2),
+  mod: new Vector3(-1.2, 0.5, -0.4),
+  pcb: new Vector3(-2.6, 0, 1.6),
+  parts: new Vector3(2.4, 1.3, 1.1),
+  base: new Vector3(0, -0.7, 2.2),
+};
+
+let renderer: WebGLRenderer | null = null;
+let frameId = 0;
+let observer: ResizeObserver | null = null;
+let onPointer: ((event: PointerEvent) => void) | null = null;
+
+onMounted(() => {
+  if (!host.value || !canvas.value) return;
+  try {
+    renderer = new WebGLRenderer({ canvas: canvas.value, antialias: true, alpha: true });
+  } catch {
+    failed.value = true;
+    return;
+  }
+
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const ACC = new Color("#4ADE80");
+  const DIM = new Color("#2F5A42");
+  const FACE = new Color("#0E141B");
+
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  const scene = new Scene();
+  const camera = new PerspectiveCamera(34, 1, 0.1, 100);
+  const grid = new GridHelper(24, 24, 0x1b2a22, 0x141d18);
+  grid.position.y = -2.6;
+  scene.add(grid);
+
+  type Part = { group: Group; key: PartKey; y0: number; y1: number; delay: number; material: LineBasicMaterial };
+  const parts: Part[] = [];
+  const first: Partial<Record<PartKey, Part>> = {};
+
+  const make = (geo: BufferGeometry, key: PartKey, x: number, y0: number, y1: number, z: number, delay: number, face = FACE) => {
+    const group = new Group();
+    const material = new LineBasicMaterial({ color: DIM.clone() });
+    group.add(
+      new Mesh(geo, new MeshBasicMaterial({ color: face, transparent: true, opacity: 0.92 })),
+      new LineSegments(new EdgesGeometry(geo, 20), material),
+    );
+    group.position.set(x, y0, z);
+    scene.add(group);
+    const part = { group, key, y0, y1, delay, material };
+    parts.push(part);
+    first[key] ??= part;
+  };
+  const box = (w: number, h: number, d: number) => new BoxGeometry(w, h, d);
+  const cyl = (r: number, h: number) => new CylinderGeometry(r, r, h, 16);
+
+  // Gehäuse
+  make(box(6.4, 0.9, 4.4), "base", 0, 0, -1.7, 0, 0.05);
+  make(box(6.4, 0.28, 4.4), "lid", 0, 0.62, 4.3, 0, 0);
+  for (const [x, z] of [[-2.9, -1.9], [2.9, -1.9], [-2.9, 1.9], [2.9, 1.9]] as const) {
+    make(cyl(0.12, 0.5), "lid", x, 0.62, 4.9, z, 0);
+  }
+  // Platine
+  make(box(5.8, 0.1, 3.8), "pcb", 0, 0, 0.9, 0, 0.25, new Color("#0F2A1C"));
+  // Rechenmodul
+  make(box(1.7, 0.22, 1.2), "mod", -1.2, 0.16, 2.6, -0.4, 0.35, new Color("#121A24"));
+  make(box(0.7, 0.1, 0.7), "mod", -1.2, 0.32, 2.9, -0.4, 0.35);
+  // Bauteile
+  const components: [BufferGeometry, number, number][] = [
+    [box(0.9, 0.5, 0.7), 1.4, 1.2],
+    [box(0.5, 0.25, 0.5), 0.6, 0.9],
+    [box(0.5, 0.25, 0.5), 2.2, -0.8],
+    [cyl(0.22, 0.5), 2.2, 0.7],
+    [cyl(0.22, 0.5), 1.6, 0.1],
+    [box(1.2, 0.35, 0.5), -1.6, 1.3],
+    [box(0.3, 0.2, 0.8), 0.5, -1.2],
+    [box(0.25, 0.12, 0.25), -0.2, 0.6],
+    [box(0.25, 0.12, 0.25), 0.1, 1.4],
+  ];
+  components.forEach(([geo, x, z], index) => {
+    geo.computeBoundingBox();
+    const half = geo.boundingBox!.max.y;
+    make(geo, "parts", x, 0.05 + half, 2 + half + (index % 3) * 0.35, z, 0.42 + index * 0.02);
+  });
+  make(cyl(0.05, 1.4), "parts", -2.5, 0.95, 3, 1.5, 0.5);
+
+  let width = 1;
+  let height = 1;
+  const resize = () => {
+    if (!host.value || !renderer) return;
+    width = host.value.clientWidth;
+    height = host.value.clientHeight;
+    renderer.setSize(width, height, false);
+    camera.aspect = width / height;
+    camera.updateProjectionMatrix();
+  };
+  observer = new ResizeObserver(resize);
+  observer.observe(host.value);
+  resize();
+
+  let pointerX = 0;
+  let pointerY = 0;
+  onPointer = (event) => {
+    pointerX = event.clientX / window.innerWidth - 0.5;
+    pointerY = event.clientY / window.innerHeight - 0.5;
+  };
+  window.addEventListener("pointermove", onPointer);
+
+  const ease = (t: number) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+  const point = new Vector3();
+  let explode = 0;
+
+  const frame = (time: number) => {
+    if (!renderer) return;
+    const target = Math.min(1, props.progress * 1.25);
+    explode += (target - explode) * (still ? 1 : 0.08);
+    const lit = props.active ? highlight[props.active] : [];
+
+    for (const part of parts) {
+      const k = ease(Math.min(1, Math.max(0, (explode - part.delay * 0.6) / 0.55)));
+      part.group.position.y = part.y0 + (part.y1 - part.y0) * k;
+      part.material.color.lerp(lit.includes(part.key) ? ACC : DIM, still ? 1 : 0.12);
+    }
+
+    const angle = (still ? 0 : time * 0.00012) + 0.7 + pointerX * 0.6;
+    const radius = 15 + (1 - Math.min(width / height, 1)) * 18;
+    const elevation = 0.42 + pointerY * 0.15;
+    camera.position.set(
+      Math.sin(angle) * radius * Math.cos(elevation),
+      radius * Math.sin(elevation) + 1.4,
+      Math.cos(angle) * radius * Math.cos(elevation),
+    );
+    camera.lookAt(0, 1.4, 0);
+    renderer.render(scene, camera);
+
+    for (const key of labelKeys) {
+      const el = labelEls.value[key];
+      const part = first[key];
+      if (!el || !part) continue;
+      point.copy(part.group.position).add(labelOffset[key]).project(camera);
+      el.style.left = `${((point.x + 1) / 2) * width}px`;
+      el.style.top = `${((1 - point.y) / 2) * height}px`;
+      el.style.opacity = explode > 0.12 || key === "lid" || key === "base" ? "1" : "0";
+    }
+    frameId = requestAnimationFrame(frame);
+  };
+  frameId = requestAnimationFrame(frame);
+});
+
+onBeforeUnmount(() => {
+  cancelAnimationFrame(frameId);
+  observer?.disconnect();
+  if (onPointer) window.removeEventListener("pointermove", onPointer);
+  renderer?.dispose();
+  renderer = null;
+});
+
+const isLit = (key: PartKey) => (props.active ? highlight[props.active].includes(key) : false);
+</script>
+
+<template>
+  <div ref="host" class="absolute inset-0">
+    <canvas ref="canvas" class="block h-full w-full" role="img" :aria-label="label" />
+    <span
+      v-for="key in labelKeys"
+      :key="key"
+      :ref="(el) => { if (el) labelEls[key] = el as HTMLElement }"
+      class="pointer-events-none absolute left-0 top-0 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-md border bg-bg/80 px-2 py-0.5 font-mono text-xs transition-colors"
+      :class="isLit(key) ? 'border-acc text-acc' : 'border-line text-dim'"
+      aria-hidden="true"
+    >
+      {{ labels[key] }}
+    </span>
+    <p v-if="failed" class="absolute inset-0 flex items-center justify-center p-6 text-center font-mono text-sm text-dim">
+      3D nicht verfügbar
+    </p>
+  </div>
+</template>

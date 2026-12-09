@@ -1,33 +1,43 @@
 export default defineNuxtConfig({
-  ssr: false,
   compatibilityDate: "2025-07-15",
-  components: true,
   devtools: { enabled: true },
 
   modules: [
     "@nuxt/eslint",
     "@nuxtjs/robots",
     "@nuxtjs/i18n",
-    "@nuxt/image",
     "@nuxtjs/tailwindcss",
   ],
+
+  css: [
+    "@fontsource-variable/inter",
+    "@fontsource-variable/jetbrains-mono",
+    "~/assets/css/main.css",
+  ],
+
+  app: {
+    head: {
+      htmlAttrs: { lang: "de" },
+      meta: [
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { name: "theme-color", content: "#0B0F14" },
+      ],
+      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+    },
+  },
 
   i18n: {
     vueI18n: "./i18n.config.ts",
     defaultLocale: "de",
-    strategy: "no_prefix",
+    strategy: "prefix_except_default",
     locales: [
-      { code: "en", name: "English" },
-      { code: "de", name: "Deutsch" },
+      { code: "de", language: "de-DE", name: "Deutsch" },
+      { code: "en", language: "en-US", name: "English" },
     ],
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: "i18n_redirected",
-    },
+    detectBrowserLanguage: false,
   },
 
-  css: ["~/assets/styles/general.scss"],
   tailwindcss: {
-    exposeConfig: true,
+    cssPath: false,
   },
 });

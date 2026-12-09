@@ -1,21 +1,23 @@
 <script setup lang="ts">
 const { t } = useI18n();
+const localePath = useLocalePath();
 
 useHead({
-  title: t("common.imprint"),
+  meta: [{ name: "robots", content: "noindex" }],
+  title: `${t("common.data-protection")} – Marco Hilliges`,
 });
 </script>
 
 <template>
-  <div class="flex flex-col px-24 pt-[100px]">
-    <TopNav />
+  <div class="legal page-wrap py-16">
+    <NuxtLink :to="localePath('/')" class="mb-10 inline-block font-mono text-sm text-dim hover:text-acc">{{ t("common.back") }}</NuxtLink>
     <h1>Datenschutzerklärung</h1>
     <p>
       Verantwortlicher im Sinne der Datenschutzgesetze, insbesondere der
       EU-Datenschutzgrundverordnung (DSGVO), ist:
     </p>
     <p>
-      Marco Hilliges <br />Clara-Zetkin-Ring 55 <br />15232 Frankfurt (Oder)
+      Marco Hilliges <br >Clara-Zetkin-Ring 55 <br >15232 Frankfurt (Oder)
     </p>
     <h2>Ihre Betroffenenrechte</h2>
     <p>
@@ -64,7 +66,7 @@ useHead({
         https://www.bfdi.bund.de/DE/Service/Anschriften/Laender/Laender-node.html </a
       >.
     </p>
-    <p></p>
+    <p/>
     <h2>Kontaktformular</h2>
     <h3>Art und Zweck der Verarbeitung:</h3>
     <p>
@@ -92,12 +94,12 @@ useHead({
     </p>
     <h3>Empfänger:</h3>
     <p>Empfänger der Daten sind ggf. Auftragsverarbeiter.</p>
-    <p></p>
+    <p/>
     <h3>Drittlandtransfer:</h3>
     <p>Die erhobenen Daten werden ggfs. in folgende Drittländer übertragen:</p>
     <p>Nein</p>
     <p>Folgende Datenschutzgarantien liegen vor:</p>
-    <p></p>
+    <p/>
     <h3>Speicherdauer:</h3>
     <p>
       Daten werden spätestens 6 Monate nach Bearbeitung der Anfrage gelöscht.
@@ -113,7 +115,7 @@ useHead({
       können Ihre Anfrage jedoch nur bearbeiten, sofern Sie uns Ihren Namen,
       Ihre E-Mail-Adresse und den Grund der Anfrage mitteilen.
     </p>
-    <p></p>
+    <p/>
 
     <h2>SSL-Verschlüsselung</h2>
     <p>
@@ -121,8 +123,8 @@ useHead({
       wir dem aktuellen Stand der Technik entsprechende
       Verschlüsselungsverfahren (z. B. SSL) über HTTPS.
     </p>
-    <p></p>
-    <hr />
+    <p/>
+    <hr >
     <h2>Information über Ihr Widerspruchsrecht nach Art. 21 DSGVO</h2>
     <h3>Einzelfallbezogenes Widerspruchsrecht</h3>
     <p>
@@ -142,11 +144,11 @@ useHead({
     </p>
     <h3>Empfänger eines Widerspruchs</h3>
     <p>
-      Marco Hilliges <br />Clara-Zetkin-Ring 55 <br />15232 Frankfurt (Oder)
-      <br />
-      <br />marco.hilliges@gmx.de
+      Marco Hilliges <br >Clara-Zetkin-Ring 55 <br >15232 Frankfurt (Oder)
+      <br >
+      <br >marco.hilliges@gmx.de
     </p>
-    <hr />
+    <hr >
     <h2>Änderung unserer Datenschutzbestimmungen</h2>
     <p>
       Wir behalten uns vor, diese Datenschutzerklärung anzupassen, damit sie
@@ -161,7 +163,7 @@ useHead({
       oder wenden Sie sich direkt an die für den Datenschutz verantwortliche
       Person in unserer Organisation:
     </p>
-    <p></p>
+    <p/>
     <p>
       <em
         >Die Datenschutzerklärung wurde mithilfe der activeMind AG erstellt, den
@@ -178,3 +180,12 @@ useHead({
     </p>
   </div>
 </template>
+
+<style scoped>
+.legal :deep(h1) { @apply mb-8 font-mono text-4xl font-extrabold text-bright; }
+.legal :deep(h2) { @apply mb-3 mt-10 text-2xl font-semibold text-bright; }
+.legal :deep(h3) { @apply mb-2 mt-6 text-lg font-semibold text-ink; }
+.legal :deep(p), .legal :deep(li) { @apply mb-3 max-w-[760px] text-soft; }
+.legal :deep(ul) { @apply mb-4 list-disc pl-6; }
+.legal :deep(a) { @apply underline decoration-line underline-offset-4 hover:text-acc; overflow-wrap: anywhere; }
+</style>
