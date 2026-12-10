@@ -22,8 +22,8 @@ export const experience: {
     period: { de: "seit 04/2026", en: "since 04/2026" },
     title: { de: "IoT Cloud Developer bei Lucksmith e.K.", en: "IoT Cloud Developer at Lucksmith e.K." },
     text: {
-      de: "Hier habe ich einen Prototyp komplett selbst entwickelt: erst mit Kleinbauteilen auf dem Tisch, dann das Gehäuse in Fusion 360, die Software samt Treibern für den Milk-V Duo S und am Ende die Platinen in KiCad und EasyEDA. Zurzeit überarbeite ich eine Anwendung mit Vue und PHP.",
-      en: "I built a prototype entirely on my own: first with small components on the desk, then the enclosure in Fusion 360, the software and drivers for the Milk-V Duo S, and finally the circuit boards in KiCad and EasyEDA. Right now I'm reworking an app built with Vue and PHP.",
+      de: "Hier habe ich einen Prototyp komplett selbst entwickelt: erst mit Kleinbauteilen auf dem Tisch, dann das Gehäuse in Fusion 360, die Software samt eigener Treiber für die Hardware und am Ende die Platinen in KiCad und EasyEDA. Zurzeit überarbeite ich eine Anwendung mit Vue und PHP.",
+      en: "I built a prototype entirely on my own: first with small components on the desk, then the enclosure in Fusion 360, the software including custom hardware drivers, and finally the circuit boards in KiCad and EasyEDA. Right now I'm reworking an app built with Vue and PHP.",
     },
   },
   {
@@ -78,10 +78,10 @@ export const caseSteps: { key: "parts" | "case" | "mod" | "pcb"; label: Localize
     label: { de: "software", en: "software" },
     title: { de: "Software bis runter zum Treiber", en: "Software all the way down to the driver" },
     text: {
-      de: "Die CPU ist das Herz des Geräts. Die Software dafür habe ich selbst geschrieben, inklusive eigener Treiber für den Milk-V Duo S.",
-      en: "The CPU is the heart of the device. I wrote the software for it myself, including my own drivers for the Milk-V Duo S.",
+      de: "Die CPU ist das Herz des Geräts. Die Software dafür habe ich selbst geschrieben, inklusive eigener Treiber für die angeschlossene Hardware.",
+      en: "The CPU is the heart of the device. I wrote the software for it myself, including my own drivers for the connected hardware.",
     },
-    tags: "c++, milk-v duo s",
+    tags: "c++, treiber, embedded",
   },
   {
     key: "pcb",
@@ -174,7 +174,7 @@ export const archive: { name: string; text: Localized; image: string; demo?: str
 ];
 
 export const stack: { key: string; items: string[] }[] = [
-  { key: "embedded", items: ["C++", "Milk-V Duo S", "ESP32", "Arduino", "Raspberry Pi"] },
+  { key: "embedded", items: ["C++", "Treiberentwicklung", "ESP32", "Arduino", "Raspberry Pi"] },
   { key: "hardware", items: ["KiCad", "EasyEDA", "Fusion 360"] },
   { key: "frontend", items: ["Vue", "Nuxt", "TypeScript", "Tailwind", "GraphQL"] },
   { key: "backend", items: ["PHP", "Node.js", "Docker", "MySQL"] },
