@@ -79,13 +79,20 @@ onMounted(() => {
   const parts: Part[] = [];
   const first: Partial<Record<PartKey, Part>> = {};
 
-  const make = (geo: BufferGeometry, key: PartKey, x: number, y0: number, y1: number, z: number, delay: number, face = FACE) => {
+  /** Ein Teil aus einer oder mehreren Formen, die sich gemeinsam bewegen. */
+  type Shape = [BufferGeometry, number, number, number];
+  const make = (geo: BufferGeometry | Shape[], key: PartKey, x: number, y0: number, y1: number, z: number, delay: number, face = FACE) => {
     const group = new Group();
     const material = new LineBasicMaterial({ color: DIM.clone() });
-    group.add(
-      new Mesh(geo, new MeshBasicMaterial({ color: face, transparent: true, opacity: 0.92 })),
-      new LineSegments(new EdgesGeometry(geo, 20), material),
-    );
+    const faceMaterial = new MeshBasicMaterial({ color: face, transparent: true, opacity: 0.92 });
+    const shapes: Shape[] = Array.isArray(geo) ? geo : [[geo, 0, 0, 0]];
+    for (const [shape, dx, dy, dz] of shapes) {
+      const mesh = new Mesh(shape, faceMaterial);
+      const edges = new LineSegments(new EdgesGeometry(shape, 20), material);
+      mesh.position.set(dx, dy, dz);
+      edges.position.set(dx, dy, dz);
+      group.add(mesh, edges);
+    }
     group.position.set(x, y0, z);
     scene.add(group);
     const part = { group, key, y0, y1, delay, material };
@@ -96,16 +103,27 @@ onMounted(() => {
   const cyl = (r: number, h: number) => new CylinderGeometry(r, r, h, 16);
 
   // Gehäuse
-  make(box(6.4, 0.9, 4.4), "base", 0, 0, -1.7, 0, 0.05);
+  // Gehäuseboden als offene Wanne: Boden plus vier Wände
+  const wall = 0.15;
+  make(
+    [
+      [box(6.4, 0.12, 4.4), 0, -0.39, 0],
+      [box(6.4, 0.9, wall), 0, 0, -2.2 + wall / 2],
+      [box(6.4, 0.9, wall), 0, 0, 2.2 - wall / 2],
+      [box(wall, 0.9, 4.4 - 2 * wall), -3.2 + wall / 2, 0, 0],
+      [box(wall, 0.9, 4.4 - 2 * wall), 3.2 - wall / 2, 0, 0],
+    ],
+    "base", 0, 0, -1.7, 0, 0.05,
+  );
   make(box(6.4, 0.28, 4.4), "lid", 0, 0.62, 4.3, 0, 0);
   for (const [x, z] of [[-2.9, -1.9], [2.9, -1.9], [-2.9, 1.9], [2.9, 1.9]] as const) {
     make(cyl(0.12, 0.5), "lid", x, 0.62, 4.9, z, 0);
   }
   // Platine
-  make(box(5.8, 0.1, 3.8), "pcb", 0, 0, 0.9, 0, 0.25, new Color("#0F2A1C"));
-  // Rechenmodul
-  make(box(1.7, 0.22, 1.2), "mod", -1.2, 0.16, 2.6, -0.4, 0.35, new Color("#121A24"));
-  make(box(0.7, 0.1, 0.7), "mod", -1.2, 0.32, 2.9, -0.4, 0.35);
+  make(box(5.8, 0.1, 3.8), "pcb", 0, -0.15, 0.9, 0, 0.25, new Color("#0F2A1C"));
+  // CPU
+  make(box(1.7, 0.22, 1.2), "mod", -1.2, 0.01, 2.6, -0.4, 0.35, new Color("#121A24"));
+  make(box(0.7, 0.1, 0.7), "mod", -1.2, 0.17, 2.9, -0.4, 0.35);
   // Bauteile
   const components: [BufferGeometry, number, number][] = [
     [box(0.9, 0.5, 0.7), 1.4, 1.2],
@@ -121,7 +139,7 @@ onMounted(() => {
   components.forEach(([geo, x, z], index) => {
     geo.computeBoundingBox();
     const half = geo.boundingBox!.max.y;
-    make(geo, "parts", x, 0.05 + half, 2 + half + (index % 3) * 0.35, z, 0.42 + index * 0.02);
+    make(geo, "parts", x, -0.1 + half, 2 + half + (index % 3) * 0.35, z, 0.42 + index * 0.02);
   });
 
   let width = 1;
