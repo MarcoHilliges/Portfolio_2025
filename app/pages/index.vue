@@ -1,18 +1,32 @@
-<script lang="ts" setup>
-const { t } = useI18n();
+<script setup lang="ts">
+const { t, locale } = useI18n();
+const { siteUrl } = useRuntimeConfig().public;
+const localePath = useLocalePath();
 
-useHead({
-  title: t("portfolio.portfolio"),
+useSeoMeta({
+  title: () => t("portfolio.metaTitle"),
+  description: () => t("portfolio.metaDescription"),
+  ogTitle: () => t("portfolio.metaTitle"),
+  ogDescription: () => t("portfolio.metaDescription"),
+  ogType: "website",
+  ogUrl: () => `${siteUrl}${localePath("/")}`,
+  ogImage: `${siteUrl}/og-image.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => t("portfolio.metaTitle"),
+  ogLocale: () => (locale.value === "de" ? "de_DE" : "en_US"),
+  twitterCard: "summary_large_image",
 });
 </script>
 
 <template>
-  <div class="flex flex-col gap-48 pb-48">
-    <TopNav show-nav/>
-    <SectionsStart />
-    <SectionsSkills />
+  <div>
+    <SectionsHero />
+    <SectionsExperience />
+    <SectionsCaseStudy />
     <SectionsProjects />
-    <SectionsAboutMe />
+    <SectionsStack />
+    <SectionsHobbies />
     <SectionsContact />
   </div>
 </template>

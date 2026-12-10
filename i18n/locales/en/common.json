@@ -1,7 +1,6 @@
 {
-  "data-protection": "Data Protection",
+  "data-protection": "Privacy",
   "imprint": "Imprint",
-  "others": "Others",
   "phone": "Phone",
-  "welcome": "Welcome"
+  "back": "← back to home"
 }

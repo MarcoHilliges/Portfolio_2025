@@ -1,32 +1,52 @@
 {
-  "aboutMe": "Über mich",
-  "aboutMeFirstDescription": "Ich liebe es, Code von der ersten Zeile an zu schreiben und Projekte voranzutreiben, scheue mich aber auch nicht davor, mich in unbekannten Code einzuarbeiten und Fehler zu beheben.\n\nIn meiner Freizeit spiele ich leidenschaftlich gern Videospiele und gehe zum Jugger, um mich körperlich auszugleichen.",
-  "aboutMeSectionFour": "Ich konnte bei Sellerpoint als Softwareentwickler durchstarten und dort sehr viel Erfahrung sammeln.\nAnfangs war ich für die Entwicklung von Nuxt-Komponenten in Nuxt 2 und 3 verantwortlich. Später übernahm ich die Verantwortung über Teile der Feature-Entwicklung und über einen großen Teil des Frontends. \nEin besonderes Highlight war die Leitung der Neuentwicklung des kompletten Frontends in Nuxt 3 als Monorepo mit GraphQL und Mock-Server.",
-  "aboutMeSectionFourTitle": "Neuer beruflicher Weg",
-  "aboutMeSectionOne": "Meine ersten Programmiererfahrungen sammelte ich während meiner Ausbildung, wo ich kleinere Skripte für Siemens LOGO! und S7 schreiben konnte.\nDiese Erfahrung hat mich nachhaltig geprägt.",
-  "aboutMeSectionOneTitle": "Beginn einer Reise",
-  "aboutMeSectionThree": "In der Developer Akademie konnte ich mich dank der professionellen Unterstützung der Coaches sehr schnell weiterentwickeln und meine Fähigkeiten nun sicher anwenden.\nIch habe dort eine Vielzahl von Projekten umgesetzt, sowohl eigenständig als auch in kleinen Teams.",
-  "aboutMeSectionThreeTitle": "Weiterbildung",
-  "aboutMeSectionTwo": "In meiner Freizeit programmiere ich Mikrocontroller und integriere sie in mein Smart Home.\n\nAußerdem entwickle ich eine Benutzeroberfläche, die alle relevanten Sensordaten anzeigt und Steuerungsmöglichkeiten bietet.",
-  "aboutMeSectionTwoTitle": "Meine neue Leidenschaft",
-  "backend": "Backend",
-  "can_bus_monitor_description": "Dieses Projekt befindet sich derzeit in der Planung.\n\nEs ist geplant das Can-Bus Signal mit einem ESP32\nan der OBD-Dose abzugreifen und\ndie frei verfügbaren Daten auf einem kleine \nexterne Display anzuzeigen.\n\nEs wird auf C++ und Node.js basieren.",
-  "contactMe": "Kontaktieren",
-  "crm_description": "Managementsoftware\nbasiert auf Angular und Firebase",
-  "demo": "zur Demo",
-  "el_pollo_loco_description": "Ein kleines Jump and Run Game",
-  "frontend": "Frontend",
-  "join_kanban_board_description": "Work-Management-Software",
-  "microcontrollers": "Mikrocontroller",
-  "pokedex_description": "Basiert auf Rest API zum Datenabruf",
-  "portfolio": "Portfolio",
-  "portfolio_description": "basiert auf Nuxt 4",
-  "projects": "Projekte",
-  "ring_of_fire_description": "Online-Drink-Game für Freunde",
-  "skills": "Skills",
-  "smart_home_system_description": "Dieses Projekt befindet sich derzeit in der Planung.\nEs wird auf C++ und Node.js basieren.",
-  "start": "Start",
-  "visit": "Besuchen",
-  "welcomeText": "Hi,\nich bin <span class=\"text-animation\">Marco</span> Hilliges\nSoftware-Entwickler",
-  "zeiterfassung_description": "Die App bietet die Möglichkeit \nseine Arbeitszeit zu tracken.\n\nDie Daten werden nur lokal auf dem Gerät gespeichert."
+  "metaTitle": "Marco Hilliges {'|'} Software-Entwickler zwischen Hardware und Web",
+  "metaDescription": "Ich bin Marco Hilliges und entwickle Geräte von der Platine bis zur Oberfläche: IoT, C++, Vue und Nuxt. Vorher war ich viele Jahre Mechatroniker und Kfz-Meister.",
+  "nav": {
+    "experience": "./erfahrung",
+    "case": "./fallstudie",
+    "projects": "./projekte",
+    "stack": "./stack",
+    "contact": "./kontakt",
+    "hobbies": "./hobbys"
+  },
+  "hero": {
+    "lead": "Ich baue Software zwischen Hardware und Web. Gerade bin ich IoT Cloud Developer bei Lucksmith. Davor war ich knapp drei Jahre Frontend-Entwickler bei Sellerpoint und davor fast 20 Jahre Mechatroniker, Kfz-Meister und Diagnosespezialist.",
+    "projects": "$ ls projekte",
+    "contact": "$ kontakt",
+    "photoAlt": "Porträtfoto von Marco Hilliges"
+  },
+  "case": {
+    "title": "Vom ersten Gedanken bis zur eigenen Platine",
+    "canvasLabel": "3D-Explosionsansicht eines symbolischen IoT-Geräts mit Gehäuse, Display, Platine, CPU und Bauteilen",
+    "labels": {
+      "lid": "Gehäusedeckel",
+      "screen": "Display",
+      "base": "Gehäuseboden",
+      "pcb": "Platine",
+      "mod": "CPU",
+      "parts": "Bauteile"
+    },
+    "fallback": "Die 3D-Ansicht kann auf diesem Gerät nicht angezeigt werden."
+  },
+  "projects": {
+    "live": "live",
+    "wip": "in arbeit",
+    "demo": "demo",
+    "code": "code",
+    "archive": "weiterbildung/"
+  },
+  "contact": {
+    "lead": "Du hast ein Projekt, eine Frage oder willst einfach Hallo sagen? Schreib mir:"
+  },
+  "langLabel": "Sprache wechseln",
+  "hobbies": {
+    "title": "Wenn ich nicht am Rechner sitze",
+    "jugger": "Zum Ausgleich spiele ich Jugger. Das ist ein schneller Teamsport mit gepolsterten Spielgeräten, bei dem man viel rennt und noch mehr taktiert.",
+    "more": "Außerdem zocke ich gern und bastle an Mikrocontrollern für mein Smart Home.",
+    "altProfile": "Marco im Jugger-Trikot",
+    "altPlaying": "Marco beim Jugger-Spiel auf einer Wiese"
+  },
+  "menu": {
+    "label": "Hauptnavigation"
+  }
 }

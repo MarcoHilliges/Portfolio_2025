@@ -1,32 +1,52 @@
 {
-  "aboutMe": "About me",
-  "aboutMeFirstDescription": "I love writing code from the first line and moving projects forward, but I'm also not afraid to delve into unfamiliar code and fix bugs.\n\nIn my free time I'm a passionate gamer and enjoy playing Jugger to maintain my physical balance.",
-  "aboutMeSectionFour": "I was able to get started at Sellerpoint as a software developer and gain a lot of experience there.\nInitially I was responsible for developing Nuxt components in Nuxt 2 and 3. \nLater I took responsibility for parts of the feature development and a large part of the frontend. \n\nA special highlight was leading the redevelopment of the entire frontend in Nuxt 3 as a monorepo with GraphQL and mock server.",
-  "aboutMeSectionFourTitle": "New career path",
-  "aboutMeSectionOne": "I had my first experience with programming during my apprenticeship, where I was able to write small scripts for the Siemens LOGO! and S7.\nThis experience stayed with me.",
-  "aboutMeSectionOneTitle": "My Journey Began",
-  "aboutMeSectionThree": "In the Developer Akademie, with the professional help of the Coaches, I was able to develop very quickly to a level where I can now safely master my skills and apply them.\nI implemented a wide variety of projects there, both on my own and in small teams.",
-  "aboutMeSectionThreeTitle": "Keep On Learning",
-  "aboutMeSectionTwo": "In my spare time, I program microcontrollers and integrate them into my smart home.\n\nFurthermore, I am developing a user interface in which all relevant sensor data is displayed and there is the possibility of control.",
-  "aboutMeSectionTwoTitle": "My New Passion",
-  "backend": "Backend",
-  "can_bus_monitor_description": "This project is currently in the planning stage.\n\nThe plan is to use an ESP32 to tap the CAN bus signal \nat the OBD port and display the freely available data \non a small external display.\n\nIt will be based on C++ and Node.js.",
-  "contactMe": "Contact",
-  "crm_description": "Managementsofware based on\nAngular and Firebase",
-  "demo": "Demo",
-  "el_pollo_loco_description": "A little jump and run game",
-  "frontend": "Frontend",
-  "join_kanban_board_description": "Work-Management-Software",
-  "microcontrollers": "Microcontroller",
-  "pokedex_description": "Is based on Rest API",
-  "portfolio": "Portfolio",
-  "portfolio_description": "based on Nuxt 4",
-  "projects": "Projects",
-  "ring_of_fire_description": "Online-Drink-Game for friends",
-  "skills": "Skills",
-  "smart_home_system_description": "This project is currently in planning.\nIt will be based on C++ and Node.js.",
-  "start": "Start",
-  "visit": "Visit",
-  "welcomeText": "Hi,\nI'm <span class=\"text-animation\">Marco</span> Hilliges\nSoftware developer",
-  "zeiterfassung_description": "The app offers the ability to track your working hours.\n\nThe data is only stored locally on the device."
+  "metaTitle": "Marco Hilliges {'|'} Software developer between hardware and web",
+  "metaDescription": "I'm Marco Hilliges and I build devices from the circuit board up to the user interface: IoT, C++, Vue and Nuxt. Before that I spent many years as a mechatronics technician and master craftsman.",
+  "nav": {
+    "experience": "./experience",
+    "case": "./case-study",
+    "projects": "./projects",
+    "stack": "./stack",
+    "contact": "./contact",
+    "hobbies": "./hobbies"
+  },
+  "hero": {
+    "lead": "I build software where hardware meets the web. Right now I'm an IoT Cloud Developer at Lucksmith. Before that I spent almost three years as a frontend developer at Sellerpoint, and nearly 20 years before that as a mechatronics technician, master craftsman and diagnostics specialist.",
+    "projects": "$ ls projects",
+    "contact": "$ contact",
+    "photoAlt": "Portrait photo of Marco Hilliges"
+  },
+  "case": {
+    "title": "From a first idea to a custom circuit board",
+    "canvasLabel": "3D exploded view of a symbolic IoT device with enclosure, display, circuit board, CPU and components",
+    "labels": {
+      "lid": "Lid",
+      "screen": "Display",
+      "base": "Base",
+      "pcb": "Circuit board",
+      "mod": "CPU",
+      "parts": "Components"
+    },
+    "fallback": "The 3D view can't be shown on this device."
+  },
+  "projects": {
+    "live": "live",
+    "wip": "in progress",
+    "demo": "demo",
+    "code": "code",
+    "archive": "training/"
+  },
+  "contact": {
+    "lead": "Got a project, a question or just want to say hi? Drop me a line:"
+  },
+  "langLabel": "Switch language",
+  "hobbies": {
+    "title": "When I'm not at the computer",
+    "jugger": "To unwind I play Jugger. It's a fast team sport with padded gear where you run a lot and plan even more.",
+    "more": "I also like playing video games and tinkering with microcontrollers for my smart home.",
+    "altProfile": "Marco in his Jugger jersey",
+    "altPlaying": "Marco playing Jugger on a field"
+  },
+  "menu": {
+    "label": "Main navigation"
+  }
 }

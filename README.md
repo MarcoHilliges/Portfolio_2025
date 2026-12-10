@@ -1,78 +1,29 @@
-# Benötigte Erweiterungen
-- lokalise.i18n-ally
+# Portfolio Marco Hilliges
 
-# Nuxt Minimal Starter
+Persönliche Portfolio-Seite im Terminal-Look – Software-Entwicklung zwischen Hardware und Web.
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+## Stack
 
-## Setup
+- [Nuxt 4](https://nuxt.com) mit statischer Generierung (`nuxt generate`)
+- Tailwind CSS
+- `@nuxtjs/i18n` – Deutsch unter `/`, Englisch unter `/en`
+- [three.js](https://threejs.org) für die 3D-Explosionsansicht in der Fallstudie
+- Schriften lokal eingebunden (Inter, JetBrains Mono via Fontsource) – keine Anfragen an Google
 
-Make sure to install dependencies:
+## Inhalte pflegen
+
+- Werdegang, Fallstudien-Schritte, Projekte, Archiv und Stack: `app/data/portfolio.ts`
+- Kurze Oberflächentexte (Navigation, Hero, Meta-Tags): `i18n/locales/{de,en}/portfolio.json`
+- Bilder: Originale liegen in `assets-src/images`, eingebunden werden verkleinerte WebP-Dateien aus `app/assets/images`
+- 3D-Modell: `app/components/ExplodedDevice.vue` – das symbolische Gerät wird dort aus Grundformen gebaut
+
+## Entwicklung
 
 ```bash
-# npm
-npm install
-
-# pnpm
 pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
-```
-
-## Development Server
-
-Start the development server on `http://localhost:3000`:
-
-```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
-```
-
-## Production
-
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
-```
-
-Locally preview production build:
-
-```bash
-# npm
-npm run preview
-
-# pnpm
+pnpm dev        # http://localhost:3000
+pnpm generate   # statische Seite in .output/public
 pnpm preview
-
-# yarn
-yarn preview
-
-# bun
-bun run preview
 ```
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+Empfohlene VS-Code-Erweiterung: `lokalise.i18n-ally`
