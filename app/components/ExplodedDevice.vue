@@ -17,7 +17,7 @@ import {
   type BufferGeometry,
 } from "three";
 
-type PartKey = "lid" | "base" | "pcb" | "mod" | "parts";
+type PartKey = "lid" | "screen" | "base" | "pcb" | "mod" | "parts";
 type StepKey = "parts" | "case" | "mod" | "pcb";
 
 const props = defineProps<{
@@ -35,14 +35,15 @@ const failed = ref(false);
 /** Welche Bauteilgruppen in welchem Schritt leuchten. */
 const highlight: Record<StepKey, PartKey[]> = {
   parts: ["parts"],
-  case: ["lid", "base"],
+  case: ["lid", "screen", "base"],
   mod: ["mod"],
   pcb: ["pcb"],
 };
 
-const labelKeys: PartKey[] = ["lid", "mod", "pcb", "parts", "base"];
+const labelKeys: PartKey[] = ["lid", "screen", "mod", "pcb", "parts", "base"];
 const labelOffset: Record<PartKey, Vector3> = {
-  lid: new Vector3(0, 0.5, 2.2),
+  lid: new Vector3(-2.2, 0.5, 2.2),
+  screen: new Vector3(1.9, 0.6, -0.6),
   mod: new Vector3(-1.2, 0.5, -0.4),
   pcb: new Vector3(-2.6, 0, 1.6),
   parts: new Vector3(2.4, 1.3, 1.1),
@@ -119,6 +120,22 @@ onMounted(() => {
   for (const [x, z] of [[-2.9, -1.9], [2.9, -1.9], [-2.9, 1.9], [2.9, 1.9]] as const) {
     make(cyl(0.12, 0.5), "lid", x, 0.62, 4.9, z, 0);
   }
+  // Display im Deckel: Rahmen, Glasfläche und angedeutete Anzeigezeilen
+  make(
+    [
+      [box(3.1, 0.04, 2.0), 0, 0.16, 0],
+      [box(2.8, 0.03, 1.7), 0, 0.19, 0],
+    ],
+    "screen", 0.9, 0.62, 4.3, -0.2, 0, new Color("#0C2A1C"),
+  );
+  make(
+    [
+      [box(1.6, 0.01, 0.16), -0.45, 0.21, -0.5],
+      [box(2.2, 0.01, 0.16), -0.15, 0.21, -0.1],
+      [box(1.1, 0.01, 0.16), -0.7, 0.21, 0.3],
+    ],
+    "screen", 0.9, 0.62, 4.3, -0.2, 0, new Color("#14482F"),
+  );
   // Platine
   make(box(5.8, 0.1, 3.8), "pcb", 0, -0.15, 0.9, 0, 0.25, new Color("#0F2A1C"));
   // CPU

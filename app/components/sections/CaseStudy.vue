@@ -11,6 +11,7 @@ const progress = ref(0);
 
 const labels = computed(() => ({
   lid: t("portfolio.case.labels.lid"),
+  screen: t("portfolio.case.labels.screen"),
   base: t("portfolio.case.labels.base"),
   pcb: t("portfolio.case.labels.pcb"),
   mod: t("portfolio.case.labels.mod"),
