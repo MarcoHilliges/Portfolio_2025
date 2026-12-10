@@ -123,7 +123,6 @@ onMounted(() => {
     const half = geo.boundingBox!.max.y;
     make(geo, "parts", x, 0.05 + half, 2 + half + (index % 3) * 0.35, z, 0.42 + index * 0.02);
   });
-  make(cyl(0.05, 1.4), "parts", -2.5, 0.95, 3, 1.5, 0.5);
 
   let width = 1;
   let height = 1;
