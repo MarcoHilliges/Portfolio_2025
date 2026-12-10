@@ -1,5 +1,5 @@
 {
-  "metaTitle": "Marco Hilliges | Software-Entwickler zwischen Hardware und Web",
+  "metaTitle": "Marco Hilliges {'|'} Software-Entwickler zwischen Hardware und Web",
   "metaDescription": "Ich bin Marco Hilliges und entwickle Geräte von der Platine bis zur Oberfläche: IoT, C++, Vue und Nuxt. Vorher war ich viele Jahre Mechatroniker und Kfz-Meister.",
   "nav": {
     "experience": "./erfahrung",
@@ -25,7 +25,8 @@
       "pcb": "Platine",
       "mod": "CPU",
       "parts": "Bauteile"
-    }
+    },
+    "fallback": "Die 3D-Ansicht kann auf diesem Gerät nicht angezeigt werden."
   },
   "projects": {
     "live": "live",
@@ -44,5 +45,8 @@
     "more": "Außerdem zocke ich gern und bastle an Mikrocontrollern für mein Smart Home.",
     "altProfile": "Marco im Jugger-Trikot",
     "altPlaying": "Marco beim Jugger-Spiel auf einer Wiese"
+  },
+  "menu": {
+    "label": "Hauptnavigation"
   }
 }

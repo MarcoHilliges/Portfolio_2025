@@ -22,7 +22,11 @@ export default defineNuxtConfig({
         { name: "viewport", content: "width=device-width, initial-scale=1" },
         { name: "theme-color", content: "#0B0F14" },
       ],
-      link: [{ rel: "icon", type: "image/x-icon", href: "/favicon.ico" }],
+      link: [
+        { rel: "icon", type: "image/svg+xml", href: "/favicon.svg" },
+        { rel: "icon", type: "image/x-icon", href: "/favicon.ico", sizes: "48x48" },
+        { rel: "apple-touch-icon", href: "/apple-touch-icon.png" },
+      ],
     },
   },
 
@@ -35,6 +39,14 @@ export default defineNuxtConfig({
       { code: "en", language: "en-US", name: "English" },
     ],
     detectBrowserLanguage: false,
+  },
+
+  runtimeConfig: {
+    public: {
+      // Öffentliche Adresse der Seite, z. B. für das Vorschaubild beim Teilen.
+      // Lässt sich beim Bauen mit NUXT_PUBLIC_SITE_URL überschreiben.
+      siteUrl: "https://marcos-tech.de",
+    },
   },
 
   tailwindcss: {

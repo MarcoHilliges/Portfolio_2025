@@ -25,6 +25,7 @@ const props = defineProps<{
   active: StepKey | null;
   labels: Record<PartKey, string>;
   label: string;
+  fallback: string;
 }>();
 
 const host = ref<HTMLElement | null>(null);
@@ -54,6 +55,7 @@ let renderer: WebGLRenderer | null = null;
 let frameId = 0;
 let observer: ResizeObserver | null = null;
 let onPointer: ((event: PointerEvent) => void) | null = null;
+let visibility: IntersectionObserver | null = null;
 
 onMounted(() => {
   if (!host.value || !canvas.value) return;
@@ -247,14 +249,28 @@ onMounted(() => {
       el.style.top = `${((1 - point.y) / 2) * height}px`;
       el.style.opacity = explode > 0.12 || key === "lid" || key === "base" ? "1" : "0";
     }
-    frameId = requestAnimationFrame(frame);
+    if (running) frameId = requestAnimationFrame(frame);
   };
-  frameId = requestAnimationFrame(frame);
+
+  // Nur rendern, solange die 3D-Ansicht im Bild ist (spart Akku und Rechenleistung)
+  let running = false;
+  visibility = new IntersectionObserver(([entry]) => {
+    const visible = entry?.isIntersecting ?? false;
+    if (visible && !running) {
+      running = true;
+      frameId = requestAnimationFrame(frame);
+    } else if (!visible && running) {
+      running = false;
+      cancelAnimationFrame(frameId);
+    }
+  });
+  visibility.observe(host.value);
 });
 
 onBeforeUnmount(() => {
   cancelAnimationFrame(frameId);
   observer?.disconnect();
+  visibility?.disconnect();
   if (onPointer) window.removeEventListener("pointermove", onPointer);
   renderer?.dispose();
   renderer = null;
@@ -277,7 +293,7 @@ const isLit = (key: PartKey) => (props.active ? highlight[props.active].includes
       {{ labels[key] }}
     </span>
     <p v-if="failed" class="absolute inset-0 flex items-center justify-center p-6 text-center font-mono text-sm text-dim">
-      3D nicht verfügbar
+      {{ fallback }}
     </p>
   </div>
 </template>

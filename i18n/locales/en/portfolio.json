@@ -1,5 +1,5 @@
 {
-  "metaTitle": "Marco Hilliges | Software developer between hardware and web",
+  "metaTitle": "Marco Hilliges {'|'} Software developer between hardware and web",
   "metaDescription": "I'm Marco Hilliges and I build devices from the circuit board up to the user interface: IoT, C++, Vue and Nuxt. Before that I spent many years as a mechatronics technician and master craftsman.",
   "nav": {
     "experience": "./experience",
@@ -25,7 +25,8 @@
       "pcb": "Circuit board",
       "mod": "CPU",
       "parts": "Components"
-    }
+    },
+    "fallback": "The 3D view can't be shown on this device."
   },
   "projects": {
     "live": "live",
@@ -44,5 +45,8 @@
     "more": "I also like playing video games and tinkering with microcontrollers for my smart home.",
     "altProfile": "Marco in his Jugger jersey",
     "altPlaying": "Marco playing Jugger on a field"
+  },
+  "menu": {
+    "label": "Main navigation"
   }
 }

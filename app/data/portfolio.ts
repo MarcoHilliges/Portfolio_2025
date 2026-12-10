@@ -136,7 +136,7 @@ export const projects: {
   },
 ];
 
-export const archive: { name: string; text: Localized; image: string; demo?: string; code: string }[] = [
+export const archive: { name: string; text: Localized; image: string; demo?: string; code?: string }[] = [
   {
     name: "El Pollo Loco",
     text: { de: "Ein kleines Jump and Run", en: "A little jump and run game" },
@@ -156,7 +156,7 @@ export const archive: { name: string; text: Localized; image: string; demo?: str
     text: { de: "Kanban-Board, im Team gebaut", en: "Kanban board, built as a team" },
     image: imgJoin,
     demo: "https://join.marcos-tech.de/",
-    code: "https://github.com/normanrahmel/Join-Kanban-board",
+    code: "https://github.com/MarcoHilliges/Join",
   },
   {
     name: "Ring of Fire",
@@ -170,7 +170,6 @@ export const archive: { name: string; text: Localized; image: string; demo?: str
     text: { de: "Kundenverwaltung mit Angular und Firebase", en: "Customer management with Angular and Firebase" },
     image: imgCrm,
     demo: "https://simple-crm-ade31.web.app/",
-    code: "https://github.com/MarcoHilliges/simple-crm",
   },
 ];
 

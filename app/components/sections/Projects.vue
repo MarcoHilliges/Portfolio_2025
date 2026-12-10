@@ -45,7 +45,7 @@ const l = useL();
           <p class="mb-2 text-sm text-soft">{{ l(item.text) }}</p>
           <p class="flex gap-4 font-mono text-xs">
             <a v-if="item.demo" :href="item.demo" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.demo") }} ↗</a>
-            <a :href="item.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
+            <a v-if="item.code" :href="item.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
           </p>
         </div>
       </li>

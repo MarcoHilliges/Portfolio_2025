@@ -1,5 +1,7 @@
 <script setup lang="ts">
-const { t } = useI18n();
+const { t, locale } = useI18n();
+const { siteUrl } = useRuntimeConfig().public;
+const localePath = useLocalePath();
 
 useSeoMeta({
   title: () => t("portfolio.metaTitle"),
@@ -7,6 +9,13 @@ useSeoMeta({
   ogTitle: () => t("portfolio.metaTitle"),
   ogDescription: () => t("portfolio.metaDescription"),
   ogType: "website",
+  ogUrl: () => `${siteUrl}${localePath("/")}`,
+  ogImage: `${siteUrl}/og-image.png`,
+  ogImageWidth: 1200,
+  ogImageHeight: 630,
+  ogImageAlt: () => t("portfolio.metaTitle"),
+  ogLocale: () => (locale.value === "de" ? "de_DE" : "en_US"),
+  twitterCard: "summary_large_image",
 });
 </script>
 

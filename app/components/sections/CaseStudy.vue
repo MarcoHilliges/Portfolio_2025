@@ -61,6 +61,7 @@ onBeforeUnmount(() => {
           :active="active >= 0 ? caseSteps[active]!.key : null"
           :labels="labels"
           :label="t('portfolio.case.canvasLabel')"
+            :fallback="t('portfolio.case.fallback')"
           />
         </ClientOnly>
         <div class="absolute inset-x-0 bottom-6 flex justify-center gap-2" aria-hidden="true">
