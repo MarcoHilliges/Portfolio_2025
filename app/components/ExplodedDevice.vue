@@ -76,7 +76,8 @@ onMounted(() => {
   grid.position.y = -2.6;
   scene.add(grid);
 
-  type Part = { group: Group; key: PartKey; y0: number; y1: number; delay: number; material: LineBasicMaterial };
+  /** parent: Teil, auf dem dieses Teil aufliegt und mitfährt, bevor es sich selbst abhebt. */
+  type Part = { group: Group; key: PartKey; y0: number; y1: number; delay: number; material: LineBasicMaterial; parent?: Part };
   const parts: Part[] = [];
   const first: Partial<Record<PartKey, Part>> = {};
 
@@ -96,9 +97,10 @@ onMounted(() => {
     }
     group.position.set(x, y0, z);
     scene.add(group);
-    const part = { group, key, y0, y1, delay, material };
+    const part: Part = { group, key, y0, y1, delay, material };
     parts.push(part);
     first[key] ??= part;
+    return part;
   };
   const box = (w: number, h: number, d: number) => new BoxGeometry(w, h, d);
   const cyl = (r: number, h: number) => new CylinderGeometry(r, r, h, 16);
@@ -137,7 +139,7 @@ onMounted(() => {
     "screen", 0.9, 0.62, 4.3, -0.2, 0, new Color("#14482F"),
   );
   // Platine
-  make(box(5.8, 0.1, 3.8), "pcb", 0, -0.15, 0.9, 0, 0.25, new Color("#0F2A1C"));
+  const pcb = make(box(5.8, 0.1, 3.8), "pcb", 0, -0.15, 0.9, 0, 0.25, new Color("#0F2A1C"));
   // CPU
   make(box(1.7, 0.22, 1.2), "mod", -1.2, 0.01, 2.6, -0.4, 0.35, new Color("#121A24"));
   make(box(0.7, 0.1, 0.7), "mod", -1.2, 0.17, 2.9, -0.4, 0.35);
@@ -158,6 +160,11 @@ onMounted(() => {
     const half = geo.boundingBox!.max.y;
     make(geo, "parts", x, -0.1 + half, 2 + half + (index % 3) * 0.35, z, 0.42 + index * 0.02);
   });
+
+  // CPU und Bauteile liegen auf der Platine
+  for (const part of parts) {
+    if (part.key === "mod" || part.key === "parts") part.parent = pcb;
+  }
 
   let width = 1;
   let height = 1;
@@ -193,7 +200,16 @@ onMounted(() => {
 
     for (const part of parts) {
       const k = ease(Math.min(1, Math.max(0, (explode - part.delay * 0.6) / 0.55)));
-      part.group.position.y = part.y0 + (part.y1 - part.y0) * k;
+      if (part.parent) {
+        // Fährt auf dem Elternteil mit und hebt sich zusätzlich nur nach oben ab,
+        // kann also nie in das Elternteil eintauchen.
+        const parent = part.parent;
+        const restOffset = part.y0 - parent.y0;
+        const extraLift = part.y1 - part.y0 - (parent.y1 - parent.y0);
+        part.group.position.y = parent.group.position.y + restOffset + Math.max(0, extraLift) * k;
+      } else {
+        part.group.position.y = part.y0 + (part.y1 - part.y0) * k;
+      }
       part.material.color.lerp(lit.includes(part.key) ? ACC : DIM, still ? 1 : 0.12);
     }
 
