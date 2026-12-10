@@ -43,8 +43,8 @@ const highlight: Record<StepKey, PartKey[]> = {
 const labelKeys: PartKey[] = ["lid", "screen", "mod", "pcb", "parts", "base"];
 const labelOffset: Record<PartKey, Vector3> = {
   lid: new Vector3(-2.2, 0.5, 2.2),
-  screen: new Vector3(1.9, 0.6, -0.6),
-  mod: new Vector3(-1.2, 0.5, -0.4),
+  screen: new Vector3(3.4, 0.3, -0.6),
+  mod: new Vector3(-3.6, 0, 0.4),
   pcb: new Vector3(-2.6, 0, 1.6),
   parts: new Vector3(2.4, 1.3, 1.1),
   base: new Vector3(0, -0.7, 2.2),
@@ -77,7 +77,7 @@ onMounted(() => {
   scene.add(grid);
 
   /** parent: Teil, auf dem dieses Teil aufliegt und mitfährt, bevor es sich selbst abhebt. */
-  type Part = { group: Group; key: PartKey; y0: number; y1: number; delay: number; material: LineBasicMaterial; parent?: Part };
+  type Part = { group: Group; key: PartKey; y0: number; y1: number; delay: number; material: LineBasicMaterial; parent?: Part; spin?: number };
   const parts: Part[] = [];
   const first: Partial<Record<PartKey, Part>> = {};
 
@@ -106,6 +106,8 @@ onMounted(() => {
   const cyl = (r: number, h: number) => new CylinderGeometry(r, r, h, 16);
 
   // Gehäuse
+  const corners = [[-2.9, -1.9], [2.9, -1.9], [-2.9, 1.9], [2.9, 1.9]] as const;
+
   // Gehäuseboden als offene Wanne: Boden plus vier Wände
   const wall = 0.15;
   make(
@@ -115,12 +117,23 @@ onMounted(() => {
       [box(6.4, 0.9, wall), 0, 0, 2.2 - wall / 2],
       [box(wall, 0.9, 4.4 - 2 * wall), -3.2 + wall / 2, 0, 0],
       [box(wall, 0.9, 4.4 - 2 * wall), 3.2 - wall / 2, 0, 0],
+      // Schraubdome in den Ecken
+      ...corners.map(([cx, cz]): Shape => [cyl(0.2, 0.78), cx, 0.06, cz]),
     ],
     "base", 0, 0, -1.7, 0, 0.05,
   );
   make(box(6.4, 0.28, 4.4), "lid", 0, 0.62, 4.3, 0, 0);
-  for (const [x, z] of [[-2.9, -1.9], [2.9, -1.9], [-2.9, 1.9], [2.9, 1.9]] as const) {
-    make(cyl(0.12, 0.5), "lid", x, 0.62, 4.9, z, 0);
+  // Schrauben: Kreuzschlitzkopf, Schaft mit angedeutetem Gewinde; drehen sich beim Herausfahren
+  const screw = (): Shape[] => [
+    [cyl(0.18, 0.1), 0, 0.05, 0],
+    [box(0.26, 0.03, 0.05), 0, 0.11, 0],
+    [box(0.05, 0.03, 0.26), 0, 0.11, 0],
+    [cyl(0.07, 0.72), 0, -0.36, 0],
+    ...[0.2, 0.32, 0.44, 0.56].map((d): Shape => [cyl(0.085, 0.02), 0, -d, 0]),
+  ];
+  for (const [x, z] of corners) {
+    const part = make(screw(), "lid", x, 0.76, 5.3, z, 0);
+    part.spin = Math.PI * 6;
   }
   // Display im Deckel: Rahmen, Glasfläche und angedeutete Anzeigezeilen
   make(
@@ -139,7 +152,7 @@ onMounted(() => {
     "screen", 0.9, 0.62, 4.3, -0.2, 0, new Color("#14482F"),
   );
   // Platine
-  const pcb = make(box(5.8, 0.1, 3.8), "pcb", 0, -0.15, 0.9, 0, 0.25, new Color("#0F2A1C"));
+  const pcb = make(box(5.3, 0.1, 3.3), "pcb", 0, -0.15, 0.9, 0, 0.25, new Color("#0F2A1C"));
   // CPU
   make(box(1.7, 0.22, 1.2), "mod", -1.2, 0.01, 2.6, -0.4, 0.35, new Color("#121A24"));
   make(box(0.7, 0.1, 0.7), "mod", -1.2, 0.17, 2.9, -0.4, 0.35);
@@ -210,6 +223,7 @@ onMounted(() => {
       } else {
         part.group.position.y = part.y0 + (part.y1 - part.y0) * k;
       }
+      if (part.spin) part.group.rotation.y = part.spin * k;
       part.material.color.lerp(lit.includes(part.key) ? ACC : DIM, still ? 1 : 0.12);
     }
 
