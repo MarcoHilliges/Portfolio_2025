@@ -1,18 +1,47 @@
 {
   "metaTitle": "Marco Hilliges – Software-Entwickler zwischen Hardware und Web",
   "metaDescription": "Marco Hilliges entwickelt Geräte von der Platine über Treiber bis zur Oberfläche: IoT, C++, Vue und Nuxt. Vorher Mechatroniker und Meister Kfz-Technik.",
-  "nav": { "experience": "./erfahrung", "case": "./fallstudie", "projects": "./projekte", "stack": "./stack", "contact": "./kontakt" },
+  "nav": {
+    "experience": "./erfahrung",
+    "case": "./fallstudie",
+    "projects": "./projekte",
+    "stack": "./stack",
+    "contact": "./kontakt",
+    "hobbies": "./hobbys"
+  },
   "hero": {
     "lead": "Software-Entwickler zwischen Hardware und Web. Heute IoT Cloud Developer bei Lucksmith, davor knapp drei Jahre Frontend bei Sellerpoint – und fast 20 Jahre Mechatronik, Kfz-Technik und Diagnose.",
     "projects": "$ ls projekte",
-    "contact": "$ kontakt"
+    "contact": "$ kontakt",
+    "photoAlt": "Porträtfoto von Marco Hilliges"
   },
   "case": {
     "title": "Ein IoT-Gerät von der Idee bis zur eigenen Platine",
     "canvasLabel": "3D-Explosionsansicht eines symbolischen IoT-Geräts mit Gehäuse, Platine, Rechenmodul und Bauteilen",
-    "labels": { "lid": "Gehäusedeckel", "base": "Gehäuseboden", "pcb": "Platine", "mod": "Rechenmodul", "parts": "Bauteile" }
+    "labels": {
+      "lid": "Gehäusedeckel",
+      "base": "Gehäuseboden",
+      "pcb": "Platine",
+      "mod": "Rechenmodul",
+      "parts": "Bauteile"
+    }
   },
-  "projects": { "live": "live", "wip": "in arbeit", "demo": "demo", "code": "code", "archive": "archiv/weiterbildung:" },
-  "contact": { "lead": "Für Projekte, Austausch oder einfach ein Hallo:" },
-  "langLabel": "Sprache wechseln"
+  "projects": {
+    "live": "live",
+    "wip": "in arbeit",
+    "demo": "demo",
+    "code": "code",
+    "archive": "weiterbildung/"
+  },
+  "contact": {
+    "lead": "Für Projekte, Austausch oder einfach ein Hallo:"
+  },
+  "langLabel": "Sprache wechseln",
+  "hobbies": {
+    "title": "Abseits der Tastatur",
+    "jugger": "Zum Ausgleich spiele ich Jugger – ein schneller Teamsport mit gepolsterten Spielgeräten, viel Laufen und noch mehr Taktik.",
+    "more": "Ansonsten zocke ich gern Videospiele und tüftle an Mikrocontrollern für mein Smart Home.",
+    "altProfile": "Marco im Jugger-Trikot",
+    "altPlaying": "Marco beim Jugger-Spiel auf einer Wiese"
+  }
 }

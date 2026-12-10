@@ -17,6 +17,7 @@ useSeoMeta({
     <SectionsCaseStudy />
     <SectionsProjects />
     <SectionsStack />
+    <SectionsHobbies />
     <SectionsContact />
   </div>
 </template>

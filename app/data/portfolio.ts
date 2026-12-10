@@ -1,3 +1,10 @@
+import imgZeiterfassung from "~/assets/images/zeiterfassung.webp";
+import imgElPolloLoco from "~/assets/images/el-pollo-loco.webp";
+import imgPokedex from "~/assets/images/pokedex.webp";
+import imgJoin from "~/assets/images/join.webp";
+import imgRingOfFire from "~/assets/images/ring-of-fire.webp";
+import imgCrm from "~/assets/images/crm.webp";
+
 export type Localized = { de: string; en: string };
 
 export const contact = {
@@ -93,6 +100,7 @@ export const projects: {
   status: "live" | "wip";
   text: Localized;
   tags: string;
+  image?: string;
   demo?: string;
   code?: string;
 }[] = [
@@ -104,6 +112,7 @@ export const projects: {
       en: "Working-time tracker as a web app. Data stays on the device.",
     },
     tags: "vue · typescript",
+    image: imgZeiterfassung,
     demo: "https://zeiterfassung.marcos-tech.de/",
     code: "https://github.com/MarcoHilliges/zeiterfassung",
   },
@@ -127,12 +136,42 @@ export const projects: {
   },
 ];
 
-export const archive: { name: string; url: string }[] = [
-  { name: "el-pollo-loco", url: "https://github.com/MarcoHilliges/PolloLoco" },
-  { name: "pokedex", url: "https://github.com/MarcoHilliges/Pokedex" },
-  { name: "join (team)", url: "https://github.com/normanrahmel/Join-Kanban-board" },
-  { name: "ring-of-fire", url: "https://github.com/MarcoHilliges/Ring-of-Fire" },
-  { name: "simple-crm", url: "https://github.com/MarcoHilliges/simple-crm" },
+export const archive: { name: string; text: Localized; image: string; demo?: string; code: string }[] = [
+  {
+    name: "El Pollo Loco",
+    text: { de: "Jump-and-Run-Spiel", en: "Jump and run game" },
+    image: imgElPolloLoco,
+    demo: "https://elpolloloco.marcos-tech.de/",
+    code: "https://github.com/MarcoHilliges/PolloLoco",
+  },
+  {
+    name: "Pokedex",
+    text: { de: "Daten aus einer REST-API", en: "Data from a REST API" },
+    image: imgPokedex,
+    demo: "https://pokedex.marcos-tech.de/",
+    code: "https://github.com/MarcoHilliges/Pokedex",
+  },
+  {
+    name: "Join",
+    text: { de: "Kanban-Board, Teamprojekt", en: "Kanban board, team project" },
+    image: imgJoin,
+    demo: "https://join.marcos-tech.de/",
+    code: "https://github.com/normanrahmel/Join-Kanban-board",
+  },
+  {
+    name: "Ring of Fire",
+    text: { de: "Online-Kartenspiel für Freunde", en: "Online card game for friends" },
+    image: imgRingOfFire,
+    demo: "https://ring-of-fire-2153a.web.app/",
+    code: "https://github.com/MarcoHilliges/Ring-of-Fire",
+  },
+  {
+    name: "Simple CRM",
+    text: { de: "Kundenverwaltung, Angular + Firebase", en: "Customer management, Angular + Firebase" },
+    image: imgCrm,
+    demo: "https://simple-crm-ade31.web.app/",
+    code: "https://github.com/MarcoHilliges/simple-crm",
+  },
 ];
 
 export const stack: { key: string; items: string[] }[] = [

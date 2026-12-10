@@ -14,6 +14,7 @@ Persönliche Portfolio-Seite im Terminal-Look – Software-Entwicklung zwischen 
 
 - Werdegang, Fallstudien-Schritte, Projekte, Archiv und Stack: `app/data/portfolio.ts`
 - Kurze Oberflächentexte (Navigation, Hero, Meta-Tags): `i18n/locales/{de,en}/portfolio.json`
+- Bilder: Originale liegen in `assets-src/images`, eingebunden werden verkleinerte WebP-Dateien aus `app/assets/images`
 - 3D-Modell: `app/components/ExplodedDevice.vue` – das symbolische Gerät wird dort aus Grundformen gebaut
 
 ## Entwicklung

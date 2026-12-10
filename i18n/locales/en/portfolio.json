@@ -1,18 +1,47 @@
 {
   "metaTitle": "Marco Hilliges – Software developer between hardware and web",
   "metaDescription": "Marco Hilliges builds devices from circuit board and drivers up to the user interface: IoT, C++, Vue and Nuxt. Formerly mechatronics technician and master craftsman.",
-  "nav": { "experience": "./experience", "case": "./case-study", "projects": "./projects", "stack": "./stack", "contact": "./contact" },
+  "nav": {
+    "experience": "./experience",
+    "case": "./case-study",
+    "projects": "./projects",
+    "stack": "./stack",
+    "contact": "./contact",
+    "hobbies": "./hobbies"
+  },
   "hero": {
     "lead": "Software developer between hardware and web. Today IoT Cloud Developer at Lucksmith, before that almost three years of frontend at Sellerpoint – and nearly 20 years of mechatronics, automotive engineering and diagnostics.",
     "projects": "$ ls projects",
-    "contact": "$ contact"
+    "contact": "$ contact",
+    "photoAlt": "Portrait photo of Marco Hilliges"
   },
   "case": {
     "title": "An IoT device from idea to custom circuit board",
     "canvasLabel": "3D exploded view of a symbolic IoT device with enclosure, circuit board, compute module and components",
-    "labels": { "lid": "Lid", "base": "Base", "pcb": "Circuit board", "mod": "Compute module", "parts": "Components" }
+    "labels": {
+      "lid": "Lid",
+      "base": "Base",
+      "pcb": "Circuit board",
+      "mod": "Compute module",
+      "parts": "Components"
+    }
   },
-  "projects": { "live": "live", "wip": "in progress", "demo": "demo", "code": "code", "archive": "archive/training:" },
-  "contact": { "lead": "For projects, a chat or just to say hello:" },
-  "langLabel": "Switch language"
+  "projects": {
+    "live": "live",
+    "wip": "in progress",
+    "demo": "demo",
+    "code": "code",
+    "archive": "training/"
+  },
+  "contact": {
+    "lead": "For projects, a chat or just to say hello:"
+  },
+  "langLabel": "Switch language",
+  "hobbies": {
+    "title": "Away from the keyboard",
+    "jugger": "To balance things out I play Jugger – a fast team sport with padded equipment, lots of running and even more tactics.",
+    "more": "Besides that I enjoy video games and tinker with microcontrollers for my smart home.",
+    "altProfile": "Marco in his Jugger jersey",
+    "altPlaying": "Marco playing Jugger on a field"
+  }
 }

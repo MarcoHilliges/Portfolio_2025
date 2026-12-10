@@ -9,31 +9,50 @@ const l = useL();
   <section id="projekte" class="page-wrap section">
     <p class="cmd">$ ls -l projekte/</p>
     <div class="grid gap-5 [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">
-      <article v-for="project in projects" :key="project.name" class="card flex flex-col">
-        <p
-          class="mb-3.5 font-mono text-xs"
-          :class="project.status === 'live' ? 'text-acc' : 'text-warn'"
+      <article v-for="project in projects" :key="project.name" class="card group flex flex-col overflow-hidden p-0">
+        <DuoImage v-if="project.image" :src="project.image" :alt="`Screenshot ${project.name}`" class="aspect-[16/10] border-b border-line" />
+        <div
+          v-else
+          class="flex aspect-[16/10] items-center justify-center border-b border-dashed border-line font-mono text-[13px] text-dim"
+          aria-hidden="true"
         >
-          {{ project.status === "live" ? "●" : "◐" }} {{ t(`portfolio.projects.${project.status}`) }}
-        </p>
-        <h3 class="mb-2 text-xl font-semibold text-bright">{{ project.name }}</h3>
-        <p class="mb-4 flex-1 text-[15px] text-soft">{{ l(project.text) }}</p>
-        <p class="font-mono text-[13px] text-dim">
-          {{ project.tags }}
-          <template v-if="project.demo">
-            · <a :href="project.demo" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.demo") }} ↗</a>
-          </template>
-          <template v-if="project.code">
-            · <a :href="project.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
-          </template>
-        </p>
+          &gt; preview pending<span class="cursor text-warn">_</span>
+        </div>
+        <div class="flex flex-1 flex-col p-6">
+          <p
+            class="mb-3.5 font-mono text-xs"
+            :class="project.status === 'live' ? 'text-acc' : 'text-warn'"
+          >
+            {{ project.status === "live" ? "●" : "◐" }} {{ t(`portfolio.projects.${project.status}`) }}
+          </p>
+          <h3 class="mb-2 text-xl font-semibold text-bright">{{ project.name }}</h3>
+          <p class="mb-4 flex-1 text-[15px] text-soft">{{ l(project.text) }}</p>
+          <p class="font-mono text-[13px] text-dim">
+            {{ project.tags }}
+            <template v-if="project.demo">
+              · <a :href="project.demo" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.demo") }} ↗</a>
+            </template>
+            <template v-if="project.code">
+              · <a :href="project.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
+            </template>
+          </p>
+        </div>
       </article>
     </div>
-    <p class="mt-6 font-mono text-[13px] text-dim">
-      {{ t("portfolio.projects.archive") }}
-      <template v-for="item in archive" :key="item.name">
-        <a :href="item.url" target="_blank" rel="noopener" class="link ml-3 inline-block">{{ item.name }}</a>
-      </template>
-    </p>
+
+    <p class="cmd mb-5 mt-14">$ ls {{ t("portfolio.projects.archive") }}</p>
+    <ul class="grid gap-4 [grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr))]">
+      <li v-for="item in archive" :key="item.name" class="group overflow-hidden rounded-lg border border-line bg-panel">
+        <DuoImage :src="item.image" :alt="`Screenshot ${item.name}`" class="aspect-[3/2] border-b border-line" />
+        <div class="p-4">
+          <h3 class="font-semibold text-bright">{{ item.name }}</h3>
+          <p class="mb-2 text-sm text-soft">{{ l(item.text) }}</p>
+          <p class="font-mono text-xs text-dim">
+            <a v-if="item.demo" :href="item.demo" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.demo") }} ↗</a>
+            · <a :href="item.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
+          </p>
+        </div>
+      </li>
+    </ul>
   </section>
 </template>

@@ -7,6 +7,7 @@ const links = computed(() => [
   { hash: "#fallstudie", text: t("portfolio.nav.case") },
   { hash: "#projekte", text: t("portfolio.nav.projects") },
   { hash: "#stack", text: t("portfolio.nav.stack") },
+  { hash: "#hobbys", text: t("portfolio.nav.hobbies") },
   { hash: "#kontakt", text: t("portfolio.nav.contact") },
 ]);
 </script>
