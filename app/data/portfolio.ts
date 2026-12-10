@@ -78,8 +78,8 @@ export const caseSteps: { key: "parts" | "case" | "mod" | "pcb"; label: Localize
     label: { de: "software", en: "software" },
     title: { de: "Software bis runter zum Treiber", en: "Software all the way down to the driver" },
     text: {
-      de: "Das Rechenmodul ist das Herz des Geräts. Die Software dafür habe ich selbst geschrieben, inklusive eigener Treiber für den Milk-V Duo S.",
-      en: "The compute module is the heart of the device. I wrote the software for it myself, including my own drivers for the Milk-V Duo S.",
+      de: "Die CPU ist das Herz des Geräts. Die Software dafür habe ich selbst geschrieben, inklusive eigener Treiber für den Milk-V Duo S.",
+      en: "The CPU is the heart of the device. I wrote the software for it myself, including my own drivers for the Milk-V Duo S.",
     },
     tags: "c++, milk-v duo s",
   },

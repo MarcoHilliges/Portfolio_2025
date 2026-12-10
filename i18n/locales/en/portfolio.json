@@ -17,12 +17,12 @@
   },
   "case": {
     "title": "From a first idea to a custom circuit board",
-    "canvasLabel": "3D exploded view of a symbolic IoT device with enclosure, circuit board, compute module and components",
+    "canvasLabel": "3D exploded view of a symbolic IoT device with enclosure, circuit board, CPU and components",
     "labels": {
       "lid": "Lid",
       "base": "Base",
       "pcb": "Circuit board",
-      "mod": "Compute module",
+      "mod": "CPU",
       "parts": "Components"
     }
   },

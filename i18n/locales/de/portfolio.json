@@ -17,12 +17,12 @@
   },
   "case": {
     "title": "Vom ersten Gedanken bis zur eigenen Platine",
-    "canvasLabel": "3D-Explosionsansicht eines symbolischen IoT-Geräts mit Gehäuse, Platine, Rechenmodul und Bauteilen",
+    "canvasLabel": "3D-Explosionsansicht eines symbolischen IoT-Geräts mit Gehäuse, Platine, CPU und Bauteilen",
     "labels": {
       "lid": "Gehäusedeckel",
       "base": "Gehäuseboden",
       "pcb": "Platine",
-      "mod": "Rechenmodul",
+      "mod": "CPU",
       "parts": "Bauteile"
     }
   },
