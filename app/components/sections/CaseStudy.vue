@@ -48,9 +48,6 @@ onBeforeUnmount(() => {
       <h2 class="max-w-[880px] font-mono text-[clamp(30px,4.6vw,48px)] font-extrabold leading-[1.1] text-bright">
         {{ t("portfolio.case.title") }}
       </h2>
-      <p class="mt-5 inline-block rounded-lg border border-line px-3 py-1.5 font-mono text-[13px] text-dim">
-        {{ t("portfolio.case.note") }}
-      </p>
     </div>
 
     <div ref="story" class="page-wrap grid grid-cols-1 gap-x-12 md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">

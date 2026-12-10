@@ -9,7 +9,6 @@
   },
   "case": {
     "title": "An IoT device from idea to custom circuit board",
-    "note": "Symbolic device · not a real product",
     "canvasLabel": "3D exploded view of a symbolic IoT device with enclosure, circuit board, compute module and components",
     "labels": { "lid": "Lid", "base": "Base", "pcb": "Circuit board", "mod": "Compute module", "parts": "Components" }
   },
