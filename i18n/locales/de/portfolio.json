@@ -9,7 +9,6 @@
   },
   "case": {
     "title": "Ein IoT-Gerät von der Idee bis zur eigenen Platine",
-    "lead": "Scroll weiter: Das Gerät zerlegt sich Schritt für Schritt in die Teile, die ich entwickelt habe.",
     "note": "Symbolisches Gerät · zeigt kein echtes Produkt",
     "canvasLabel": "3D-Explosionsansicht eines symbolischen IoT-Geräts mit Gehäuse, Platine, Rechenmodul und Bauteilen",
     "labels": { "lid": "Gehäusedeckel", "base": "Gehäuseboden", "pcb": "Platine", "mod": "Rechenmodul", "parts": "Bauteile" }
