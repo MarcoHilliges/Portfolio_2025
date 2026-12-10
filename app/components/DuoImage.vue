@@ -1,13 +1,21 @@
 <script setup lang="ts">
 /**
- * Bild im Terminal-Look: grün eingefärbt mit Scanlines,
- * beim Darüberfahren (in einer Elternkomponente mit `group`) im Original.
+ * Bild im Terminal-Look: grün eingefärbt, mit Scanlines und flimmerndem Rauschen.
+ * Beim Darüberfahren (in einer Elternkomponente mit `group`) im Original.
  */
-defineProps<{
+const props = defineProps<{
   src: string;
   alt: string;
   eager?: boolean;
 }>();
+
+// Feste Pseudo-Zufallswerte je Bild, damit nicht alle Bilder gleichzeitig flackern
+// (aus dem Bildpfad abgeleitet, also auf Server und Client gleich).
+const seed = computed(() => [...props.src].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 9973, 7));
+const noiseStyle = computed(() => ({
+  animationDelay: `-${(seed.value % 17) / 10}s, -${seed.value % 9}s`,
+  animationDuration: `${0.45 + (seed.value % 4) / 10}s, ${6 + (seed.value % 5)}s`,
+}));
 </script>
 
 <template>
@@ -21,5 +29,6 @@ defineProps<{
     >
     <div class="pointer-events-none absolute inset-0 bg-acc mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0" />
     <div class="scanlines pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-0" />
+    <div class="noise pointer-events-none absolute -inset-1/2 transition-opacity duration-500 group-hover:!opacity-0" :style="noiseStyle" aria-hidden="true" />
   </div>
 </template>
