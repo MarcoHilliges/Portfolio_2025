@@ -27,14 +27,10 @@ const l = useL();
           </p>
           <h3 class="mb-2 text-xl font-semibold text-bright">{{ project.name }}</h3>
           <p class="mb-4 flex-1 text-[15px] text-soft">{{ l(project.text) }}</p>
-          <p class="font-mono text-[13px] text-dim">
-            {{ project.tags }}
-            <template v-if="project.demo">
-              · <a :href="project.demo" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.demo") }} ↗</a>
-            </template>
-            <template v-if="project.code">
-              · <a :href="project.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
-            </template>
+          <p class="font-mono text-[13px] text-dim">{{ project.tags }}</p>
+          <p v-if="project.demo || project.code" class="mt-2 flex gap-5 font-mono text-[13px]">
+            <a v-if="project.demo" :href="project.demo" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.demo") }} ↗</a>
+            <a v-if="project.code" :href="project.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
           </p>
         </div>
       </article>
@@ -47,9 +43,9 @@ const l = useL();
         <div class="p-4">
           <h3 class="font-semibold text-bright">{{ item.name }}</h3>
           <p class="mb-2 text-sm text-soft">{{ l(item.text) }}</p>
-          <p class="font-mono text-xs text-dim">
+          <p class="flex gap-4 font-mono text-xs">
             <a v-if="item.demo" :href="item.demo" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.demo") }} ↗</a>
-            · <a :href="item.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
+            <a :href="item.code" target="_blank" rel="noopener" class="link text-ink">{{ t("portfolio.projects.code") }} ↗</a>
           </p>
         </div>
       </li>

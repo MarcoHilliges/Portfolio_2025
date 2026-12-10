@@ -1,6 +1,6 @@
 {
-  "metaTitle": "Marco Hilliges – Software developer between hardware and web",
-  "metaDescription": "Marco Hilliges builds devices from circuit board and drivers up to the user interface: IoT, C++, Vue and Nuxt. Formerly mechatronics technician and master craftsman.",
+  "metaTitle": "Marco Hilliges | Software developer between hardware and web",
+  "metaDescription": "I'm Marco Hilliges and I build devices from the circuit board up to the user interface: IoT, C++, Vue and Nuxt. Before that I spent many years as a mechatronics technician and master craftsman.",
   "nav": {
     "experience": "./experience",
     "case": "./case-study",
@@ -10,13 +10,13 @@
     "hobbies": "./hobbies"
   },
   "hero": {
-    "lead": "Software developer between hardware and web. Today IoT Cloud Developer at Lucksmith, before that almost three years of frontend at Sellerpoint – and nearly 20 years of mechatronics, automotive engineering and diagnostics.",
+    "lead": "I build software where hardware meets the web. Right now I'm an IoT Cloud Developer at Lucksmith. Before that I spent almost three years as a frontend developer at Sellerpoint, and nearly 20 years before that as a mechatronics technician, master craftsman and diagnostics specialist.",
     "projects": "$ ls projects",
     "contact": "$ contact",
     "photoAlt": "Portrait photo of Marco Hilliges"
   },
   "case": {
-    "title": "An IoT device from idea to custom circuit board",
+    "title": "From a first idea to a custom circuit board",
     "canvasLabel": "3D exploded view of a symbolic IoT device with enclosure, circuit board, compute module and components",
     "labels": {
       "lid": "Lid",
@@ -34,13 +34,13 @@
     "archive": "training/"
   },
   "contact": {
-    "lead": "For projects, a chat or just to say hello:"
+    "lead": "Got a project, a question or just want to say hi? Drop me a line:"
   },
   "langLabel": "Switch language",
   "hobbies": {
-    "title": "Away from the keyboard",
-    "jugger": "To balance things out I play Jugger – a fast team sport with padded equipment, lots of running and even more tactics.",
-    "more": "Besides that I enjoy video games and tinker with microcontrollers for my smart home.",
+    "title": "When I'm not at the computer",
+    "jugger": "To unwind I play Jugger. It's a fast team sport with padded gear where you run a lot and plan even more.",
+    "more": "I also like playing video games and tinkering with microcontrollers for my smart home.",
     "altProfile": "Marco in his Jugger jersey",
     "altPlaying": "Marco playing Jugger on a field"
   }

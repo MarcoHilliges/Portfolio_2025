@@ -4,7 +4,7 @@ const localePath = useLocalePath();
 
 useHead({
   meta: [{ name: "robots", content: "noindex" }],
-  title: `${t("common.data-protection")} – Marco Hilliges`,
+  title: `${t("common.data-protection")} | Marco Hilliges`,
 });
 </script>
 

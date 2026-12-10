@@ -3,7 +3,7 @@ const { t } = useI18n();
 const localePath = useLocalePath();
 
 useSeoMeta({
-  title: () => `${t("common.imprint")} – Marco Hilliges`,
+  title: () => `${t("common.imprint")} | Marco Hilliges`,
   robots: "noindex",
 });
 </script>
