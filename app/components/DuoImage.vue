@@ -12,6 +12,11 @@ const props = defineProps<{
 // Feste Pseudo-Zufallswerte je Bild, damit nicht alle Bilder gleichzeitig flackern
 // (aus dem Bildpfad abgeleitet, also auf Server und Client gleich).
 const seed = computed(() => [...props.src].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 9973, 7));
+const spikeStyle = computed(() => ({
+  animationDuration: `${14 + (seed.value % 9)}s`,
+  animationDelay: `-${seed.value % 13}s`,
+  backgroundPositionX: `${seed.value % 60}%`,
+}));
 const noiseStyle = computed(() => ({
   animationDelay: `-${(seed.value % 17) / 10}s, -${seed.value % 9}s`,
   animationDuration: `${0.45 + (seed.value % 4) / 10}s, ${6 + (seed.value % 5)}s`,
@@ -30,5 +35,6 @@ const noiseStyle = computed(() => ({
     <div class="pointer-events-none absolute inset-0 bg-acc mix-blend-multiply transition-opacity duration-500 group-hover:opacity-0" />
     <div class="scanlines pointer-events-none absolute inset-0 transition-opacity duration-500 group-hover:opacity-0" />
     <div class="noise pointer-events-none absolute -inset-1/2 transition-opacity duration-500 group-hover:!opacity-0" :style="noiseStyle" aria-hidden="true" />
+    <div class="spikes pointer-events-none absolute inset-0 group-hover:!opacity-0" :style="spikeStyle" aria-hidden="true" />
   </div>
 </template>

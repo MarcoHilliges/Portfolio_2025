@@ -114,3 +114,35 @@
   79% { opacity: 1; }
   80% { opacity: 0.55; }
 }
+
+/* Seltene, kurze senkrechte Bildfehler (Spikes) */
+.spikes {
+  background-image: linear-gradient(
+    90deg,
+    transparent 0 18%,
+    rgba(240, 255, 245, 0.95) 18% 18.6%,
+    transparent 18.6% 46%,
+    rgba(4, 18, 10, 0.85) 46% 48.5%,
+    rgba(240, 255, 245, 0.9) 48.5% 49%,
+    transparent 49% 71%,
+    rgba(4, 18, 10, 0.7) 71% 71.5%,
+    transparent 71.5%
+  );
+  background-size: 160% 100%;
+  background-repeat: repeat-x;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 4%, #000 22% 64%, transparent 92%);
+  mask-image: linear-gradient(to bottom, transparent 4%, #000 22% 64%, transparent 92%);
+  opacity: 0;
+  animation: spikes 11s steps(1) infinite;
+}
+
+@keyframes spikes {
+  0%, 100% { opacity: 0; transform: none; }
+  37% { opacity: 0; transform: none; }
+  37.4% { opacity: 1; transform: translateX(-7%); }
+  37.8% { opacity: 0.55; transform: translateX(4%) scaleY(0.7); }
+  38.2% { opacity: 0; transform: none; }
+  82% { opacity: 0; transform: none; }
+  82.3% { opacity: 0.9; transform: translateX(11%) translateY(-12%); }
+  82.6% { opacity: 0; transform: none; }
+}
